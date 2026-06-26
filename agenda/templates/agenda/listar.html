@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Académica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans p-6 md:p-12">
+    <div class="max-w-6xl mx-auto bg-white p-6 md:p-8 rounded-xl shadow-lg border border-gray-100">
+        
+        <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+            <div>
+                <h2 class="text-3xl font-extrabold text-blue-900">Agenda Académica</h2>
+                <p class="text-gray-500 text-sm mt-1">Gestión de actividades y eventos</p>
+            </div>
+            <a href="{% url 'crear_actividad' %}" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg shadow-md transition duration-300 flex items-center">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                Nueva Actividad
+            </a>
+        </div>
+        
+        <div class="overflow-x-auto rounded-lg border border-gray-200">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-gray-50 text-gray-600 uppercase text-xs font-bold tracking-wider">
+                        <th class="py-4 px-6 border-b">Título</th>
+                        <th class="py-4 px-6 border-b">Descripción</th>
+                        <th class="py-4 px-6 border-b text-center">Fecha</th>
+                        <th class="py-4 px-6 border-b text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-700 text-sm">
+                    {% for actividad in actividades %}
+                    <tr class="border-b border-gray-100 hover:bg-blue-50 transition duration-150">
+                        <td class="py-4 px-6 font-semibold text-gray-900">{{ actividad.titulo }}</td>
+                        <td class="py-4 px-6 text-gray-600">{{ actividad.descripcion }}</td>
+                        <td class="py-4 px-6 text-center whitespace-nowrap">
+                            <span class="bg-blue-100 text-blue-800 py-1 px-3 rounded-full text-xs font-medium">
+                                {{ actividad.fecha|date:'d/m/Y' }}
+                            </span>
+                        </td>
+                        <td class="py-4 px-6 text-center whitespace-nowrap">
+                            <div class="flex item-center justify-center gap-3">
+                                <a href="{% url 'modificar_actividad' actividad.id %}" class="text-yellow-600 hover:text-yellow-800 font-medium transition">Editar</a>
+                                <a href="{% url 'eliminar_actividad' actividad.id %}" class="text-red-500 hover:text-red-700 font-medium transition">Eliminar</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="py-8 text-center text-gray-400 font-medium">
+                            No hay actividades registradas en la agenda.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
